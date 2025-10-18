@@ -1,4 +1,4 @@
-#  DevSync - Premium Realtime Development Workspace
+# DevSync - Premium Realtime Development Workspace
 
 <div align="center">
   <img src="client/src/img/logo.png" alt="DevSync Logo" width="120" height="120" style="border-radius: 12px;">
@@ -13,81 +13,83 @@
 
 ---
 
-## ✨ Key Features
+## What is DevSync?
 
-### 🎯 **Core Functionality**
-- **Real-time Code Editor** - Monaco Editor integration with syntax highlighting
-- **Multi-language Support** - Python, JavaScript, C, C++, Java with live execution
-- **File Management** - Create, edit, delete files and folders with drag-and-drop
-- **Project Organization** - Multiple projects with hierarchical file structure
-- **Real-time Collaboration** - Socket.IO powered live updates across browsers
+DevSync is a web-based code editor that I built to solve the problem of having a lightweight, collaborative development environment. Think of it as a simplified version of VS Code that runs in your browser, but with real-time collaboration features and multi-language support.
 
-### 🔧 **Advanced Features**
-- **Code Execution** - Run code directly in the browser with Judge0 API integration
-- **Interactive Input** - Handle user input for all supported languages
-- **Error Handling** - Comprehensive compilation and runtime error display
-- **Download System** - Download individual files, folders (as ZIP), or entire projects
-- **State Persistence** - Remember your work across browser sessions
+The idea came from wanting to code on any device without installing heavy IDEs, and being able to share my work instantly with teammates or students.
 
-### 🎨 **User Experience**
-- **Modern UI** - Dark theme with premium gradient design
-- **Responsive Design** - Works seamlessly on desktop and mobile
-- **Draggable Panels** - Resizable editor and output windows
-- **Collapsible Sidebar** - Customizable file explorer with drag-to-resize
-- **Profile Management** - User authentication with profile dropdown
+## Key Features
 
-### 🔐 **Security & Authentication**
-- **JWT Authentication** - Secure token-based authentication
-- **User Registration** - Complete signup/login system
-- **Protected Routes** - Secure access to authenticated features
-- **Session Management** - Persistent login sessions
+### Real-time Code Editor
+- Built with Monaco Editor (same engine as VS Code)
+- Syntax highlighting for multiple languages
+- Auto-completion and IntelliSense
+- Multiple themes and customization options
 
----
+### Multi-language Support
+Currently supports:
+- **Python** - Full execution with input handling
+- **JavaScript** - Runs directly in browser
+- **C/C++** - Compiles and runs via Judge0 API
+- **Java** - Compiles and runs via Judge0 API
 
-## 🛠️ Technology Stack
+### File Management
+- Create, edit, and delete files/folders
+- Drag-and-drop file organization
+- Download individual files or entire projects as ZIP
+- Search functionality to quickly find files
 
-### **Frontend**
-- **React 18** - Modern React with hooks and functional components
-- **React Router DOM** - Client-side routing
-- **Monaco Editor** - VS Code-like code editor
-- **Tailwind CSS** - Utility-first CSS framework
-- **Socket.IO Client** - Real-time communication
-- **Axios** - HTTP client for API calls
-- **JSZip** - Client-side ZIP file creation
+### Real-time Collaboration
+- Socket.IO powered live updates
+- See changes from other users instantly
+- Perfect for pair programming or teaching
 
-### **Backend**
-- **Node.js** - JavaScript runtime
-- **Express.js** - Web application framework
-- **MongoDB** - NoSQL database
-- **Mongoose** - MongoDB object modeling
-- **Socket.IO** - Real-time bidirectional communication
-- **JWT** - JSON Web Token authentication
-- **bcryptjs** - Password hashing
+### User Authentication
+- JWT-based secure authentication
+- User registration and login
+- Profile management
+- Session persistence across browser refreshes
 
-### **External Services**
-- **Judge0 API** - Code execution service for multiple languages
-- **MongoDB Atlas** - Cloud database hosting
+## Tech Stack
 
----
+**Frontend:**
+- React 18 with hooks
+- Monaco Editor for code editing
+- Tailwind CSS for styling
+- Socket.IO for real-time features
+- Axios for API calls
 
-## 🚀 Quick Start
+**Backend:**
+- Node.js with Express
+- MongoDB with Mongoose
+- Socket.IO for real-time communication
+- JWT for authentication
+- bcryptjs for password hashing
+
+**External Services:**
+- Judge0 API for code execution
+- MongoDB Atlas for database hosting
+
+## Getting Started
 
 ### Prerequisites
-- Node.js (v18 or higher)
-- MongoDB Atlas account (or local MongoDB)
-- Git
+Make sure you have:
+- Node.js (version 18 or higher)
+- A MongoDB Atlas account (or local MongoDB)
+- Git installed
 
 ### Installation
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/devsync.git
-   cd devsync
+   git clone https://github.com/chandan-l-s-me/Devsync-realtime-workspace.git
+   cd Devsync-realtime-workspace
    ```
 
 2. **Install dependencies**
    ```bash
-   # Install root dependencies
+   # Install server dependencies
    npm install
    
    # Install client dependencies
@@ -96,23 +98,20 @@
    cd ..
    ```
 
-3. **Environment Setup**
+3. **Set up environment variables**
    ```bash
-   # Copy environment template
+   # Copy the example file
    cp env.example .env
-   
-   # Edit .env with your configuration
-   nano .env
    ```
 
-4. **Configure Environment Variables**
+   Then edit `.env` with your configuration:
    ```env
    MONGODB_URI=your_mongodb_connection_string
    JWT_SECRET=your_jwt_secret_key
    PORT=5000
    ```
 
-5. **Start the application**
+4. **Start the application**
    ```bash
    # Start the server
    npm start
@@ -122,170 +121,99 @@
    npm run dev
    ```
 
-6. **Access the application**
-   - Open your browser and navigate to `http://localhost:5173`
-   - Register a new account or login to start coding!
+5. **Open your browser**
+   Navigate to `http://localhost:5173` and start coding!
 
----
+## How to Use
 
-## 📁 Project Structure
+1. **Sign up** for a new account or log in
+2. **Create a project** or join an existing one
+3. **Add files** using the sidebar buttons
+4. **Write your code** in the Monaco editor
+5. **Run your code** with the Run button
+6. **Share** your project with others for real-time collaboration
+
+## Project Structure
 
 ```
 devsync/
 ├── client/                 # React frontend
 │   ├── src/
 │   │   ├── components/     # React components
-│   │   │   ├── auth/      # Authentication components
+│   │   │   ├── auth/      # Login/Register components
 │   │   │   ├── common/    # Shared components
 │   │   │   ├── editor/    # Code editor components
-│   │   │   ├── layout/    # Layout components
-│   │   │   └── pages/     # Page components
-│   │   ├── lib/           # Utility libraries
-│   │   └── styles/        # CSS styles
+│   │   │   ├── layout/    # Header, Sidebar, etc.
+│   │   │   └── pages/     # Main pages
+│   │   ├── lib/           # Utility functions
+│   │   └── styles/        # CSS files
 │   └── package.json
 ├── middleware/            # Express middleware
-├── models/               # MongoDB models
-├── routes/               # API routes
+├── models/               # MongoDB schemas
+├── routes/               # API endpoints
 ├── server.js             # Main server file
 └── README.md
 ```
 
----
+## Configuration
 
-## 🎮 Usage Guide
+### MongoDB
+Set up your MongoDB connection:
 
-### **Getting Started**
-1. **Create Account** - Register with email and password
-2. **Create Project** - Start a new project or join existing one
-3. **Add Files** - Create files and folders using the sidebar
-4. **Write Code** - Use the Monaco editor with full IDE features
-5. **Run Code** - Execute code with the "Run" button
-6. **Share** - Real-time collaboration with other users
-
-### **Supported Languages**
-- **Python** - Full execution with input support
-- **JavaScript** - Browser execution with console output
-- **C/C++** - Compilation and execution via Judge0
-- **Java** - Compilation and execution via Judge0
-
-### **File Operations**
-- **Create** - New files and folders
-- **Edit** - Real-time code editing
-- **Delete** - Remove files and folders
-- **Download** - Individual files or entire projects as ZIP
-- **Search** - Find files quickly in the sidebar
-
----
-
-## 🔧 Configuration
-
-### **Judge0 API Setup**
-For C/C++/Java execution, configure Judge0 API:
-```javascript
-// In your environment variables
-JUDGE0_API_URL=https://judge0-ce.p.rapidapi.com
-JUDGE0_API_KEY=your_rapidapi_key
-```
-
-### **MongoDB Configuration**
-```javascript
-// Connection string format
+```env
 MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/devsync
 ```
 
----
+**Note:** Code execution (Python, C++, Java, JavaScript) works out of the box using the free Judge0 API - no additional setup required!
 
-## 🤝 Contributing
+## Contributing
 
-We welcome contributions! Please follow these steps:
+I'd love to see contributions! Here's how you can help:
 
-1. **Fork the repository**
-2. **Create a feature branch** (`git checkout -b feature/amazing-feature`)
-3. **Commit your changes** (`git commit -m 'Add amazing feature'`)
-4. **Push to the branch** (`git push origin feature/amazing-feature`)
-5. **Open a Pull Request**
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/your-feature`)
+3. Make your changes
+4. Commit your changes (`git commit -m 'Add your feature'`)
+5. Push to your branch (`git push origin feature/your-feature`)
+6. Open a Pull Request
 
-### **Development Guidelines**
-- Follow the existing code style
-- Add tests for new features
-- Update documentation as needed
-- Ensure all tests pass before submitting
+## Known Issues
 
----
+- Judge0 API has rate limits on the free tier
+- Large files might slow down the editor
+- Requires modern browsers (Chrome, Firefox, Safari, Edge)
 
-## 📸 Screenshots
+## Future Plans
 
-<div align="center">
-  <img src="screenshots/dashboard.png" alt="Dashboard" width="800">
-  <p><em>Main Dashboard with Code Editor</em></p>
-  
-  <img src="screenshots/sidebar.png" alt="File Explorer" width="400">
-  <p><em>Collapsible File Explorer</em></p>
-  
-  <img src="screenshots/execution.png" alt="Code Execution" width="800">
-  <p><em>Code Execution with Output</em></p>
-</div>
+I'm working on adding:
+- Git integration for version control
+- More programming languages
+- Better debugging tools
+- Mobile app version
+- Plugin system for extensions
 
----
+## License
 
-## 🐛 Known Issues
+This project is licensed under the MIT License - feel free to use it for your own projects!
 
-- **Judge0 API Limits** - Free tier has execution limits
-- **File Size** - Large files may impact performance
-- **Browser Compatibility** - Requires modern browsers with ES6+ support
+## Support
 
----
+If you run into any issues:
+- Open an issue on GitHub
+- Check the existing issues first
+- Provide as much detail as possible about the problem
 
-## 🔮 Roadmap
+## Acknowledgments
 
-### **Upcoming Features**
-- [ ] **Real-time Collaboration** - Multiple users editing simultaneously
-- [ ] **Version Control** - Git integration with commit history
-- [ ] **Plugin System** - Extensible architecture for custom features
-- [ ] **Code Templates** - Pre-built templates for common projects
-- [ ] **Deployment** - One-click deployment to cloud platforms
-- [ ] **Mobile App** - React Native mobile application
-
-### **Planned Improvements**
-- [ ] **Performance Optimization** - Faster file operations
-- [ ] **Enhanced UI** - More customization options
-- [ ] **Advanced Debugging** - Step-through debugging support
-- [ ] **Code Analysis** - Static analysis and linting integration
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 👥 Team
-
-- **Developer** - [Your Name](https://github.com/yourusername)
-- **Contributors** - See [CONTRIBUTORS.md](CONTRIBUTORS.md)
-
----
-
-## 🙏 Acknowledgments
-
-- **Monaco Editor** - Microsoft's VS Code editor
-- **Judge0 API** - Code execution service
-- **Socket.IO** - Real-time communication
-- **Tailwind CSS** - Utility-first CSS framework
-- **React Community** - Amazing React ecosystem
-
----
-
-## 📞 Support
-
-- **Issues** - [GitHub Issues](https://github.com/yourusername/devsync/issues)
-- **Discussions** - [GitHub Discussions](https://github.com/yourusername/devsync/discussions)
-- **Email** - support@devsync.com
+Thanks to:
+- Microsoft for Monaco Editor
+- Judge0 team for the code execution API
+- Socket.IO for real-time features
+- The React and Node.js communities
 
 ---
 
 <div align="center">
-  <p>Made with ❤️ by the DevSync Team</p>
-  <p>⭐ Star this repository if you found it helpful!</p>
+  <p>Built with ❤️ by Chandan</p>
+  <p>⭐ Star this repo if you find it useful!</p>
 </div>
