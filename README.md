@@ -145,16 +145,21 @@ devsync/
 │   │   │   ├── editor/    # Code editor components
 │   │   │   ├── layout/    # Header, Sidebar, etc.
 │   │   │   └── pages/     # Main pages
+│   │   ├── img/           # Images and assets
 │   │   ├── lib/           # Utility functions
 │   │   └── styles/        # CSS files
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+├── server/                # Node.js backend
+│   ├── middleware/        # Express middleware
+│   ├── models/           # MongoDB schemas
+│   ├── routes/           # API endpoints
+│   ├── server.js         # Main server file
 │   └── package.json
-├── middleware/            # Express middleware
-├── models/               # MongoDB schemas
-├── routes/               # API endpoints
-├── server.js             # Main server file
+├── .gitignore
 └── README.md
 ```
-
 ## Configuration
 
 ### MongoDB
