@@ -160,12 +160,10 @@ devsync/
 ├── .gitignore
 └── README.md
 ```
-
 ## Configuration
 
 ### MongoDB
 Set up your MongoDB connection:
-
 ```env
 MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/devsync
 ```
