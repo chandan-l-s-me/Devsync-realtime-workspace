@@ -1,24 +1,57 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { auth } from '@/lib/auth';
+import { auth } from '@/lib/auth.jsx';
+import { api } from '@/lib/api';
+import Modal from '@/components/common/Modal';
+import Toast from '@/components/common/Toast';
 
 export default function Profile() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [editForm, setEditForm] = useState({
+    username: '',
+    email: '',
+    avatar: ''
+  });
+  const [updateLoading, setUpdateLoading] = useState(false);
+  const [toast, setToast] = useState(null);
+  const [projectCount, setProjectCount] = useState(0);
+  const [fileCount, setFileCount] = useState(0);
   const navigate = useNavigate();
 
   useEffect(() => {
-    async function fetchUser() {
+    async function fetchUserData() {
       try {
+        // Fetch user info
         const userInfo = await auth.me();
         setUser(userInfo);
+
+        // Fetch project count
+        const projectsRes = await api.get('/projects');
+        const projects = projectsRes.data?.data?.projects || [];
+        setProjectCount(projects.length);
+
+        // Calculate total file count across all projects
+        let totalFiles = 0;
+        for (const project of projects) {
+          try {
+            const filesRes = await api.get(`/files/project/${project.id}`);
+            const files = filesRes.data?.data?.files || [];
+            totalFiles += files.length;
+          } catch (error) {
+            console.error(`Failed to fetch files for project ${project.id}:`, error);
+          }
+        }
+        setFileCount(totalFiles);
+
       } catch (error) {
-        console.error('Failed to fetch user:', error);
+        console.error('Failed to fetch user data:', error);
       } finally {
         setLoading(false);
       }
     }
-    fetchUser();
+    fetchUserData();
   }, []);
 
   const handleLogout = async () => {
@@ -33,6 +66,69 @@ export default function Profile() {
 
   const handleBack = () => {
     navigate('/app');
+  };
+
+  const handleEditProfile = () => {
+    console.log('Edit Profile button clicked');
+    console.log('Current user:', user);
+    setEditForm({
+      username: user.username || '',
+      email: user.email || '',
+      avatar: user.avatar || ''
+    });
+    setShowEditModal(true);
+    console.log('Modal should be opening, showEditModal:', true);
+  };
+
+
+  const handleFormChange = (e) => {
+    const { name, value } = e.target;
+    setEditForm(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleUpdateProfile = async (e) => {
+    e.preventDefault();
+    setUpdateLoading(true);
+
+    try {
+      // Only send fields that have changed
+      const updateData = {};
+      if (editForm.username !== user.username) updateData.username = editForm.username;
+      if (editForm.email !== user.email) updateData.email = editForm.email;
+      if (editForm.avatar !== user.avatar) updateData.avatar = editForm.avatar;
+
+      if (Object.keys(updateData).length === 0) {
+        setToast({ type: 'info', message: 'No changes to save' });
+        setShowEditModal(false);
+        return;
+      }
+
+      const response = await auth.updateProfile(updateData);
+      
+      if (response.success) {
+        setUser(response.data.user);
+        setToast({ type: 'success', message: 'Profile updated successfully!' });
+        setShowEditModal(false);
+      } else {
+        setToast({ type: 'error', message: response.message || 'Failed to update profile' });
+      }
+    } catch (error) {
+      console.error('Profile update error:', error);
+      setToast({ 
+        type: 'error', 
+        message: error.response?.data?.message || 'Failed to update profile' 
+      });
+    } finally {
+      setUpdateLoading(false);
+    }
+  };
+
+  const showToast = (toastData) => {
+    setToast(toastData);
+    setTimeout(() => setToast(null), 3000);
   };
 
   const getInitials = (username) => {
@@ -97,11 +193,11 @@ export default function Profile() {
             {/* User Stats */}
             <div className="grid grid-cols-2 gap-4 w-full max-w-sm mb-8">
               <div className="bg-surface/50 rounded-lg p-4 text-center">
-                <div className="text-2xl font-bold text-white">0</div>
+                <div className="text-2xl font-bold text-white">{projectCount}</div>
                 <div className="text-sm text-muted/70">Projects</div>
               </div>
               <div className="bg-surface/50 rounded-lg p-4 text-center">
-                <div className="text-2xl font-bold text-white">0</div>
+                <div className="text-2xl font-bold text-white">{fileCount}</div>
                 <div className="text-sm text-muted/70">Files</div>
               </div>
             </div>
@@ -126,10 +222,7 @@ export default function Profile() {
             <div className="flex gap-3 w-full max-w-sm">
               <button
                 className="flex-1 btn btn-ghost"
-                onClick={() => {
-                  // Add edit profile functionality here
-                  console.log('Edit profile clicked');
-                }}
+                onClick={handleEditProfile}
               >
                 Edit Profile
               </button>
@@ -143,6 +236,86 @@ export default function Profile() {
           </div>
         </div>
       </div>
+
+      {/* Edit Profile Modal */}
+      <Modal
+        open={showEditModal}
+        onClose={() => setShowEditModal(false)}
+        title="Edit Profile"
+      >
+        <form onSubmit={handleUpdateProfile} className="space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-white/70 mb-2">
+              Username
+            </label>
+            <input
+              type="text"
+              name="username"
+              value={editForm.username}
+              onChange={handleFormChange}
+              className="w-full px-3 py-2 bg-surface/50 border border-white/10 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-primary/50"
+              placeholder="Enter username"
+              required
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-white/70 mb-2">
+              Email
+            </label>
+            <input
+              type="email"
+              name="email"
+              value={editForm.email}
+              onChange={handleFormChange}
+              className="w-full px-3 py-2 bg-surface/50 border border-white/10 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-primary/50"
+              placeholder="Enter email"
+              required
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-white/70 mb-2">
+              Avatar URL (optional)
+            </label>
+            <input
+              type="url"
+              name="avatar"
+              value={editForm.avatar}
+              onChange={handleFormChange}
+              className="w-full px-3 py-2 bg-surface/50 border border-white/10 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-primary/50"
+              placeholder="https://example.com/avatar.jpg"
+            />
+          </div>
+
+          <div className="flex gap-3 pt-4">
+            <button
+              type="button"
+              onClick={() => setShowEditModal(false)}
+              className="flex-1 btn btn-ghost"
+              disabled={updateLoading}
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="flex-1 btn btn-primary"
+              disabled={updateLoading}
+            >
+              {updateLoading ? 'Updating...' : 'Update Profile'}
+            </button>
+          </div>
+        </form>
+      </Modal>
+
+      {/* Toast */}
+      {toast && (
+        <Toast
+          type={toast.type}
+          message={toast.message}
+          onClose={() => setToast(null)}
+        />
+      )}
     </div>
   );
 }

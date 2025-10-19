@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 import Cookies from 'js-cookie'
-import { auth } from '@/lib/auth'
+import { auth } from '@/lib/auth.jsx'
 
 export default function RequireAuth({ children }) {
   const [loading, setLoading] = useState(true)

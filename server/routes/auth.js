@@ -246,16 +246,105 @@ router.post('/verify', async (req, res) => {
 });
 
 
-router.get('/me',auth, async (req, res)=>{
-  try{
-  const user = await User.findById(req.user.id).select('name email avatarUrl');
-  res.json({ data: { user } });}
-  catch(err){
-    console.error(err);
-    res.status(500).json({ message: 'cant able to fetch user' });
+// @route   PUT /api/auth/update
+// @desc    Update user profile
+// @access  Private
+router.put('/update', auth, [
+  body('username')
+    .optional()
+    .isLength({ min: 3, max: 20 })
+    .withMessage('Username must be between 3 and 20 characters')
+    .matches(/^[a-zA-Z0-9_]+$/)
+    .withMessage('Username can only contain letters, numbers, and underscores'),
+  body('email')
+    .optional()
+    .isEmail()
+    .withMessage('Please enter a valid email')
+    .normalizeEmail(),
+  body('avatar')
+    .optional()
+    .isURL()
+    .withMessage('Avatar must be a valid URL')
+], async (req, res) => {
+  try {
+    // Check for validation errors
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        success: false,
+        message: 'Validation failed',
+        errors: errors.array()
+      });
+    }
+
+    const { username, email, avatar } = req.body;
+    const updateData = {};
+
+    // Only update fields that are provided
+    if (username) updateData.username = username;
+    if (email) updateData.email = email;
+    if (avatar !== undefined) updateData.avatar = avatar;
+
+    // Check if username or email already exists (if being updated)
+    if (username || email) {
+      const orConditions = [];
+      if (username) orConditions.push({ username });
+      if (email) orConditions.push({ email });
+
+      const existingUser = await User.findOne({
+        $and: [
+          { _id: { $ne: req.userId } },
+          { $or: orConditions }
+        ]
+      });
+
+      if (existingUser) {
+        return res.status(400).json({
+          success: false,
+          message: existingUser.email === email 
+            ? 'Email already in use' 
+            : 'Username already taken'
+        });
+      }
+    }
+
+    // Update user
+    const user = await User.findByIdAndUpdate(
+      req.userId,
+      updateData,
+      { new: true, runValidators: true }
+    ).select('-password');
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: 'User not found'
+      });
+    }
+
+    res.json({
+      success: true,
+      message: 'Profile updated successfully',
+      data: {
+        user: {
+          id: user._id,
+          username: user.username,
+          email: user.email,
+          avatar: user.avatar,
+          createdAt: user.createdAt,
+          lastActive: user.lastActive
+        }
+      }
+    });
+
+  } catch (error) {
+    console.error('Profile update error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Server error during profile update'
+    });
   }
-  
-})
+});
 
 router.post('/logout', auth, (req, res) => {
   // For JWT, just tell client to clear token

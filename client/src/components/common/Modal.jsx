@@ -1,4 +1,5 @@
 export default function Modal({ open, title, children, onClose }) {
+  console.log('Modal render - open:', open, 'title:', title);
   if (!open) return null
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">

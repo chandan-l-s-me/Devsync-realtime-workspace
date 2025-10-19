@@ -84,11 +84,12 @@ export const auth = {
     const res = await api.get('/auth/me')
     return res.data?.data?.user
   },
+  async updateProfile(updateData) {
+    const res = await api.put('/auth/update', updateData)
+    return res.data
+  },
   async logout() {
     await api.post('/auth/logout');
     clearToken()
   }
 }
-  
-
-
